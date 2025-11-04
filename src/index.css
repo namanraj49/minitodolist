@@ -1,0 +1,100 @@
+/* Global styles and Bootstrap import */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+:root {
+  --app-bg: #f8f9fa; /* neutral bg */
+  --card-radius: 12px;
+  --tint-border: rgba(0,0,0,.06);
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  background: var(--app-bg);
+}
+
+/* Sticky header polish */
+.header-blur {
+  backdrop-filter: saturate(180%) blur(8px);
+  -webkit-backdrop-filter: saturate(180%) blur(8px);
+  box-shadow: 0 2px 12px rgba(0,0,0,.06);
+}
+
+/* Subtle card hover */
+.card { transition: box-shadow .2s ease, transform .2s ease, border-color .12s ease; border-radius: var(--card-radius); background: #ffffff; }
+.card:hover { box-shadow: 0 4px 12px rgba(0,0,0,.12); transform: translateY(-2px); }
+.card.hoverable {
+  transition: transform .2s ease, box-shadow .2s ease, border-color .12s ease;
+  border-radius: var(--card-radius);
+}
+.card.hoverable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1rem rgba(0,0,0,.12);
+  border-color: rgba(0,0,0,.05);
+}
+
+/* Task cards: white */
+.card.task-card { background: #ffffff; border-color: var(--tint-border); }
+
+/* Light-blue tint for input form card */
+.task-form-card {
+  background: rgba(13,110,253,.06);
+  border-color: var(--tint-border);
+}
+
+/* Completed task style */
+.task-completed .card-title {
+  text-decoration: line-through;
+  color: #6c757d;
+}
+.task-completed .card-text {
+  color: #7a8794;
+}
+
+/* Fade-in for items */
+.fade-in {
+  animation: fadeIn .25s ease-out both;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Inputs and buttons */
+.form-control:focus {
+  box-shadow: 0 0 0 .2rem rgba(13, 110, 253, .15);
+}
+.textarea-compact {
+  min-height: calc(2.25rem + 2px); /* match default .form-control height */
+  padding-top: .375rem;
+  padding-bottom: .375rem;
+  resize: vertical; /* still allow expansion if user drags */
+}
+.btn { border-radius: 9999px; }
+.btn-primary {
+  background: linear-gradient(90deg, #007bff, #0056d2);
+  border: none;
+  box-shadow: 0 .25rem .75rem rgba(13,110,253,.18);
+}
+.btn-primary:hover { background-color: #0056d2; filter: brightness(0.98); }
+
+/* Larger, easier-to-click checkbox */
+.checkbox-lg .form-check-input {
+  transform: scale(1.15);
+  cursor: pointer;
+}
+
+/* Badges tweak */
+.badge.text-bg-secondary { opacity: .9; }
+.badge.text-bg-success { opacity: .95; }
+.badge.bg-primary-subtle { opacity: .95; }
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .btn-group-sm > .btn { font-size: .8rem; }
+  .card-body { padding: 1rem 1rem; }
+}
